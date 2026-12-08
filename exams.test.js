@@ -110,15 +110,21 @@ test("a sat-but-unmarked exam reads as waiting for results", () => {
   assert.doesNotMatch(html, /Up next|Scheduled/);
 });
 
-// Attempt 3 was sat on 29 Oct 2026; the CAS holds results ~3 weeks. The row must
-// say it has been sat, and must still not creep into the cleared count.
-test("MAS-II is sat and awaiting results, not a cleared exam", () => {
+// Attempt 3 (sat 29 Oct 2026) did not pass; results landed 8 Dec 2026. The row
+// goes back to in-study, which is the same shape it carried after attempt 2.
+// No sitting date: he has not named one, and this ledger does not invent dates.
+// NOTE: `status` has no value meaning "sat, did not pass" -- both failures have
+// been routed through `scheduled` + a `note` override. That worked the first
+// time only because a next date was known. See the comment on STATUSES.
+test("MAS-II is back in study after attempt 3, not a cleared exam", () => {
   const mas2 = EXAMS.find((e) => e.name === "MAS-II");
-  assert.equal(mas2.status, "waiting");
+  assert.equal(mas2.status, "scheduled");
+  assert.equal(mas2.note, "Studying");
+  assert.equal(mas2.date, undefined, "no sitting date is claimed");
   const html = examRowHTML(mas2);
-  assert.match(html, /rec--waiting/);
-  assert.match(html, /Waiting for results/);
-  assert.match(html, /Taken Oct 29/);
+  assert.match(html, /rec--scheduled/);
+  assert.match(html, /Studying/);
+  assert.doesNotMatch(html, /Waiting for results|Taken Oct 29|rec__date/);
   assert.equal(computeSummary(EXAMS).passed, 3);
 });
 

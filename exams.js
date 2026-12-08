@@ -8,7 +8,7 @@ export const EXAMS = [
   { name: "Exam 1 · Probability",    status: "passed",     tier: "ACAS" },
   { name: "Exam 2 · Financial Math", status: "passed",     tier: "ACAS" },
   { name: "MAS-I",                   status: "passed",     tier: "ACAS" },
-  { name: "MAS-II",                  status: "waiting",    tier: "ACAS", date: "Taken Oct 29" },
+  { name: "MAS-II",                  status: "scheduled",  tier: "ACAS", note: "Studying" },
   { name: "Exam 5",                  status: "notStarted", tier: "ACAS" },
   { name: "Exam 6",                  status: "notStarted", tier: "ACAS" },
   { name: "Exam 7",                  status: "notStarted", tier: "FCAS" },
@@ -37,6 +37,11 @@ const TIER_META = {
   FCAS: { label: "Fellow",    abbr: "FCAS", requires: 9 },
 };
 
+// There is deliberately NO "failed" status. A sat-and-not-passed exam is
+// rendered as `scheduled` + note: "Studying" -- his own framing, chosen after
+// attempt 2 and kept after attempt 3. The gap is recorded rather than filled:
+// a status with no consumer is a comment, and adding one would put the word
+// "failed" on the page, which he has never asked for.
 const STATUSES = ["passed", "waiting", "scheduled", "notStarted"];
 const LABEL = {
   passed: "Passed",
