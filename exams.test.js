@@ -147,8 +147,9 @@ test("REQUIREMENTS are well-formed and separate from the exams", () => {
 });
 
 test("a completed requirement counts toward the misc tally only", () => {
-  const done = REQUIREMENTS.filter((r) => r.status === "passed").length;
-  assert.equal(done, 2, "DA and RM are done");
+  const done = REQUIREMENTS.filter((r) => r.status === "passed").map((r) => r.name);
+  assert.deepEqual(done, ["CAS DISC · DA", "CAS DISC · RM", "CAS DISC · IA"],
+    "all three DISCs are done; PCPA x2 and Professionalism are not");
   // ...and none of that leaks into the exam summary
   assert.deepEqual(computeSummary(EXAMS), { passed: 3, total: 9 });
 });
@@ -170,7 +171,7 @@ test("requirements render under their credential with their own count", () => {
   const html = renderExams(EXAMS, REQUIREMENTS);
   assert.match(html, /ledger__misc/);
   assert.match(html, /Misc requirements/);
-  assert.match(html, /02 \/ 06/); // DA and RM done, IA still open
+  assert.match(html, /03 \/ 06/); // all three DISCs done, PCPA x2 + Professionalism open
   for (const name of ["CAS DISC · DA", "CAS DISC · RM", "CAS DISC · IA",
                       "PCPA Exam", "PCPA Project", "Course on Professionalism"]) {
     assert.ok(html.includes(name), `${name} is listed`);

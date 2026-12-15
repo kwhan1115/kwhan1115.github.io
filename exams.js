@@ -20,13 +20,15 @@ export const EXAMS = [
 // entries in EXAMS: the headline figure counts *exams* cleared, and the
 // credential maths walks the first N of the ordered exam list, so mixing these
 // in would silently corrupt both.
-// The three DISCs are listed individually rather than as one line: two are
-// done and one isn't, and a single "CAS DISCs" row could only be honest about
-// that by hiding the detail.
+// The three DISCs are listed individually rather than as one line: they were
+// cleared at different times, and a single "CAS DISCs" row could only be
+// honest about a split state by hiding the detail. (All three now read
+// `passed` -- the reason for the split survives the fact that it no longer
+// shows: the next requirement to land will be partial again.)
 export const REQUIREMENTS = [
   { name: "CAS DISC · DA",             status: "passed",     tier: "ACAS" },
   { name: "CAS DISC · RM",             status: "passed",     tier: "ACAS" },
-  { name: "CAS DISC · IA",             status: "notStarted", tier: "ACAS" },
+  { name: "CAS DISC · IA",             status: "passed",     tier: "ACAS" },
   { name: "PCPA Exam",                 status: "notStarted", tier: "ACAS" },
   { name: "PCPA Project",              status: "notStarted", tier: "ACAS" },
   { name: "Course on Professionalism", status: "notStarted", tier: "ACAS" },
