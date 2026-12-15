@@ -111,21 +111,27 @@ test("a sat-but-unmarked exam reads as waiting for results", () => {
 });
 
 // Attempt 3 (sat 29 Oct 2026) did not pass; results landed 8 Dec 2026. The row
-// goes back to in-study, which is the same shape it carried after attempt 2.
-// No sitting date: he has not named one, and this ledger does not invent dates.
+// goes back to in-study, which is the same shape it carried after attempt 2 --
+// and since 15 Dec 2026 it carries an attempt-4 date again (2 Feb 2027, given
+// by him). `note` + `date` together are what make the row read as a retake
+// rather than as a first sitting.
 // NOTE: `status` has no value meaning "sat, did not pass" -- both failures have
 // been routed through `scheduled` + a `note` override. That worked the first
-// time only because a next date was known. See the comment on STATUSES.
-test("MAS-II is back in study after attempt 3, not a cleared exam", () => {
+// time only because a next date was known, and it is again. See the comment on
+// STATUSES.
+test("MAS-II is in study for attempt 4, with the date he gave", () => {
   const mas2 = EXAMS.find((e) => e.name === "MAS-II");
   assert.equal(mas2.status, "scheduled");
   assert.equal(mas2.note, "Studying");
-  assert.equal(mas2.date, undefined, "no sitting date is claimed");
+  // Exactly what he said -- the ledger never makes a date more precise than its
+  // source (he gave "Feb 2nd": no time, and the year is not his words).
+  assert.equal(mas2.date, "Sitting Feb 2");
   const html = examRowHTML(mas2);
   assert.match(html, /rec--scheduled/);
   assert.match(html, /Studying/);
-  assert.doesNotMatch(html, /Waiting for results|Taken Oct 29|rec__date/);
-  assert.equal(computeSummary(EXAMS).passed, 3);
+  assert.match(html, /<span class="rec__date">Sitting Feb 2<\/span>/);
+  assert.doesNotMatch(html, /Waiting for results|Taken Oct 29/);
+  assert.equal(computeSummary(EXAMS).passed, 3, "a scheduled sitting is not a pass");
 });
 
 test("a waiting exam is not counted as passed", () => {
